@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+bu# LumenCut Studio
 
-## Getting Started
+Local-first, single-page web app for creating faceless short-form videos (Shorts/Reels/TikTok) with captions, background music, and optional AI voiceover.
 
-First, run the development server:
+## Preview
+
+![Dashboard preview](public/dashboard-preview.svg)
+
+## Requirements
+
+- Node.js (recommended: 20+)
+- Redis (BullMQ uses Redis)
+- FFmpeg + FFprobe available on PATH, or set `FFMPEG_PATH`/`FFPROBE_PATH`
+- (Optional) OpenAI API key for script + OpenAI TTS
+- (Optional) ElevenLabs API keys for ElevenLabs TTS
+
+## Setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Configure environment
+
+Create `.env.local`:
+
+```bash
+# Required for OpenAI script generation
+OPENAI_API_KEY=...
+
+# Optional: OpenAI TTS
+# OPENAI_API_KEY=...
+
+# Optional: ElevenLabs TTS (with fallback)
+ELEVENLABS_API_KEY=...
+ELEVENLABS_API_KEY_FALLBACK=...
+
+# Optional: Explicit FFmpeg paths (Windows)
+FFMPEG_PATH=C:\\path\\to\\ffmpeg.exe
+FFPROBE_PATH=C:\\path\\to\\ffprobe.exe
+
+# Optional: GitHub icon link in navbar
+NEXT_PUBLIC_REPO_URL=https://github.com/your-org/video-generator
+```
+
+3. Start Redis
+
+Run Redis locally on `localhost:6379`.
+
+4. Run the app + worker
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This starts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js dev server
+- BullMQ worker (`workers/videoWorker.ts`) in watch mode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How export works
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The frontend uploads your selected template + audio to the server.
+- The server stores them under `public/uploads/`.
+- A BullMQ job is queued in Redis.
+- The worker runs FFmpeg locally and writes the result to `public/processed/`.
+- The UI shows progress and provides a Download button.

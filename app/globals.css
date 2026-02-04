@@ -1,8 +1,72 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/Sora-wght.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("/fonts/Oswald-wght.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/BebasNeue-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-wght.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fa;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #eef2f6;
+  --border: #d6dde8;
+  --muted: #5b6475;
+  --accent: #0b6b63;
+  --accent-strong: #0b6b63;
+  --accent-2: #c58b2c;
 }
 
 @theme inline {
@@ -12,15 +76,45 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background:
+    radial-gradient(1200px circle at 18% -10%, rgba(11, 107, 99, 0.10) 0%, rgba(11, 107, 99, 0) 56%),
+    radial-gradient(900px circle at 92% 0%, rgba(197, 139, 44, 0.10) 0%, rgba(197, 139, 44, 0) 52%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8fa 70%, #f2f4f7 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans), var(--font-manrope), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.caption-anim-blur {
+  animation: captionBlur 0.45s ease both;
+}
+
+.caption-anim-fade {
+  animation: captionFade 0.35s ease both;
+}
+
+@keyframes captionBlur {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes captionFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }

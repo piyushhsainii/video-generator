@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+/public/processed/*
+/public/uploads/*
+
 # testing
 /coverage
 
